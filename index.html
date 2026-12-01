@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Habit Tracker</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div><h1>Habit Tracker Pro</h1><p id="today"></p></div>
+      <p id="quote"></p>
+      <nav id="tabs">
+        <button data-tab="dashboard">Dashboard</button>
+        <button data-tab="week">Week</button>
+        <button data-tab="month">Month</button>
+        <button data-tab="analytics">Analytics</button>
+        <button data-tab="settings">Settings</button>
+      </nav>
+      <form id="add">
+        <input name="n" placeholder="New habit" maxlength="40" autocomplete="off" aria-label="New habit name">
+        <button>Add habit</button>
+        <button type="button" class="ghost" id="more">Details…</button>
+      </form>
+    </header>
+    <p id="msg" role="alert"></p>
+    <main id="view"></main>
+  </div>
+  <dialog id="dlg">
+    <form id="hf">
+      <h2 id="dt">Habit</h2>
+      <label>Name<input name="name" maxlength="40"></label>
+      <label>Category<select name="cat"></select></label>
+      <label>Description<input name="desc" maxlength="120"></label>
+      <label>Preferred time<input type="time" name="time"></label>
+      <label>Schedule<select name="sched"><option value="daily">Daily</option><option value="weekly">Weekly (one day)</option><option value="custom">Custom days</option></select></label>
+      <div id="chips" class="chips"></div>
+      <label class="chk"><input type="checkbox" name="remind"> Remind me</label>
+      <label>Reminder time<input type="time" name="rt"></label>
+      <p id="fe" role="alert"></p>
+      <div class="act2"><button type="button" class="ghost" id="cancel">Cancel</button><button class="btn">Save</button></div>
+    </form>
+  </dialog>
+  <script src="js/app.js"></script>
+  <script>if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>
